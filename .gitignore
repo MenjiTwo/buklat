@@ -1,3 +1,21 @@
+# .NET / Visual Studio
 bin/
 obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
 .vs/
+*.nupkg
+*.snupkg
+
+# Local SQLite database runtime files
+*.db
+*.db-shm
+*.db-wal
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
