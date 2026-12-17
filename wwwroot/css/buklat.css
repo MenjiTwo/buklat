@@ -1,0 +1,867 @@
+/* Buklat â€” 2010s Open Library & Internet Archive Inspired Stylesheet
+ * Authentic warm beige chrome, white page canvas, fanned book stacks,
+ * pointer-tabbed warm shelves, vintage book covers, and classic glossy-blue buttons.
+ */
+
+:root {
+  --ia-dark: #333333;
+  --parchment-outer: #e1dcc5;
+  --masthead-bg: #ebe7da;
+  --subnav-bg: #dfd9c7;
+  --panel-warm: #f7f6f0;
+  --card-warm: #faf9f4;
+  --border-warm: #dbd6c6;
+  --border-strong: #c4beac;
+  --ink-dark: #252422;
+  --ink-mid: #55524b;
+  --ink-muted: #767267;
+  --ol-blue: #166db3;
+  --ol-blue-top: #2580c7;
+  --ol-blue-bot: #1162a3;
+  --ol-blue-border: #0e5289;
+  --ol-link: #035c96;
+  --ol-stack-active-bg: #eef5fc;
+  --ol-stack-active-border: #7cb0de;
+  --green-ink: #226634;
+  --red-ink: #a82b22;
+  --font-ui: "Trebuchet MS", "Lucida Grande", "Segoe UI", Arial, sans-serif;
+  --font-body: "Lucida Grande", "Segoe UI", Verdana, Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+  --font-mono: Consolas, "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--parchment-outer);
+  color: var(--ink-dark);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.48;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.page-frame {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* =========================================================
+ * 1. Top Internet Archive Dark Bar
+ * ========================================================= */
+.ia-topbar {
+  background-color: var(--ia-dark);
+  color: #e6e2d5;
+  font-size: 12px;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.ia-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+  gap: 12px;
+}
+
+.ia-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.9px;
+  color: #f0ece0;
+}
+
+.ia-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #d6d1c3;
+}
+
+.ia-sep {
+  color: #6b685f;
+}
+
+.ia-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #e9e5d8;
+  font-family: var(--font-body);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ia-link-btn:hover {
+  text-decoration: underline;
+  color: #ffffff;
+}
+
+/* =========================================================
+ * 2. Two-Tier Open Library Warm Header
+ * ========================================================= */
+.ol-masthead {
+  background-color: var(--masthead-bg);
+  border-bottom: 1px solid #d1cbb9;
+}
+
+.ol-masthead-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/* Tilted blue badge + classic tall serif wordmark */
+.ol-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  user-select: none;
+}
+
+.ol-logo-badge {
+  display: inline-block;
+  background: linear-gradient(to bottom, #5492c6 0%, #3d79ad 100%);
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  padding: 4px 10px 4px;
+  border-radius: 3px;
+  border: 1px solid #326795;
+  transform: rotate(-5deg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.ol-logo-word {
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: 1.8px;
+  color: #201f1d;
+  padding: 1px 2px;
+  border-top: 1px solid #c9c3b0;
+  border-bottom: 1px solid #c9c3b0;
+  line-height: 1.1;
+}
+
+.ol-header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Classic 2010s search input */
+.ol-search {
+  display: flex;
+  align-items: stretch;
+  background-color: #ffffff;
+  border: 1px solid #bbb4a1;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  width: 310px;
+  max-width: 100%;
+}
+
+.ol-search select {
+  border: none;
+  border-right: 1px solid #d9d3c3;
+  background: linear-gradient(to bottom, #f7f4ea, #eae5d7);
+  color: var(--ink-dark);
+  font-size: 12px;
+  padding: 0 8px;
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.ol-search input {
+  border: none;
+  flex: 1;
+  min-width: 100px;
+  padding: 7px 9px;
+  font-size: 13px;
+  font-family: var(--font-body);
+  color: var(--ink-dark);
+  background: transparent;
+}
+
+.ol-search input:focus,
+.ol-search select:focus {
+  outline: none;
+}
+
+.ol-search-submit {
+  background: transparent;
+  border: none;
+  padding: 0 10px;
+  color: #676359;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ol-search-submit:hover {
+  color: var(--ol-blue);
+}
+
+.ol-header-link {
+  background: none;
+  border: none;
+  padding: 4px 2px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: #3a3833;
+  cursor: pointer;
+}
+
+.ol-header-link:hover {
+  color: var(--ol-link);
+  text-decoration: underline;
+}
+
+/* Classic 2010s glossy-blue button (Open Library Read / Sign Up style) */
+.btn-glossy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 16px;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(to bottom, var(--ol-blue-top) 0%, var(--ol-blue-bot) 100%);
+  border: 1px solid var(--ol-blue-border);
+  border-radius: 7px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 1px 2px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  white-space: nowrap;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.18);
+}
+
+.btn-glossy:hover:not(:disabled) {
+  background: linear-gradient(to bottom, #2c8cd6 0%, #146bb2 100%);
+}
+
+.btn-glossy:active:not(:disabled) {
+  background: linear-gradient(to bottom, #1162a3 0%, #1c72b8 100%);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.btn-glossy:disabled {
+  background: linear-gradient(to bottom, #b7b3a8 0%, #9b978c 100%);
+  border-color: #8c887d;
+  color: #f4f2ec;
+  text-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-glossy-header {
+  padding: 7px 18px;
+  font-size: 14px;
+}
+
+.btn-glossy-sm {
+  padding: 4px 11px;
+  font-size: 12px;
+  border-radius: 5px;
+}
+
+.btn-classic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: #36342f;
+  background: linear-gradient(to bottom, #ffffff 0%, #ece8dc 100%);
+  border: 1px solid #bbb5a3;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-classic:hover:not(:disabled) {
+  background: linear-gradient(to bottom, #ffffff 0%, #e3decb 100%);
+  border-color: #a69f8b;
+}
+
+.btn-classic:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-classic-sm {
+  padding: 4px 9px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+.btn-danger-classic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(to bottom, #c54439 0%, #9b261d 100%);
+  border: 1px solid #801d16;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+}
+
+.btn-danger-classic:hover {
+  background: linear-gradient(to bottom, #d14d42 0%, #a82b22 100%);
+}
+
+/* Sub-navigation strip */
+.ol-subnav {
+  background-color: var(--subnav-bg);
+  border-bottom: 1px solid #c6c0ac;
+}
+
+.ol-subnav-inner {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.subnav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 10px 14px 8px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: #46433c;
+  cursor: pointer;
+}
+
+.subnav-item:hover {
+  color: #181715;
+}
+
+.subnav-item:focus {
+  outline: none;
+}
+
+.subnav-item:focus-visible {
+  outline: 2px solid var(--ol-blue);
+  outline-offset: -2px;
+}
+
+.subnav-item.active {
+  color: #171614;
+  font-weight: 700;
+  border-bottom-color: var(--ol-blue);
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* =========================================================
+ * 3. Main White Page Canvas
+ * ========================================================= */
+.main-canvas {
+  background-color: #ffffff;
+  border-left: 1px solid #d1cbb8;
+  border-right: 1px solid #d1cbb8;
+  box-shadow: 0 2px 10px rgba(55, 48, 34, 0.12);
+  padding-top: 24px;
+  padding-bottom: 36px;
+  min-height: calc(100vh - 180px);
+}
+
+.feedback-banner {
+  margin-bottom: 16px;
+  padding: 9px 14px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background-color: #fdfcf7;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.feedback-banner.success {
+  background-color: #eef7f0;
+  border-color: #9ec5a8;
+  color: #1c572b;
+}
+
+.feedback-banner.error {
+  background-color: #fdf1f0;
+  border-color: #dba39e;
+  color: var(--red-ink);
+}
+
+.welcome-heading {
+  margin: 0 0 16px;
+  font-family: var(--font-ui);
+  font-size: 26px;
+  font-weight: 600;
+  color: #1f1e1c;
+  letter-spacing: -0.2px;
+}
+
+.page-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.page-head-row .welcome-heading {
+  margin-bottom: 3px;
+}
+
+.page-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-mid);
+}
+
+/* =========================================================
+ * 4. Welcome Outline-Icon Feature Cards (Image 2 style)
+ * ========================================================= */
+.welcome-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.welcome-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  background-color: var(--card-warm);
+  border: 1px solid var(--border-warm);
+  border-radius: 9px;
+  padding: 16px 18px;
+  cursor: pointer;
+  color: var(--ink-dark);
+  font-family: var(--font-body);
+}
+
+.welcome-card:hover {
+  border-color: #aebfd0;
+  background-color: #f4f7fa;
+}
+
+.welcome-icon {
+  flex-shrink: 0;
+}
+
+.welcome-card-title {
+  font-family: var(--font-ui);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #22211e;
+  margin-bottom: 4px;
+  line-height: 1.25;
+}
+
+.welcome-card-text {
+  font-size: 12.5px;
+  color: var(--ink-mid);
+  line-height: 1.4;
+}
+
+/* =========================================================
+ * 5. "Browse the stacks" Fanned Book Cards (Image 2 style)
+ * ========================================================= */
+.stacks-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.stacks-heading {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 21px;
+  font-weight: 600;
+  color: #201f1d;
+}
+
+.stacks-links {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+}
+
+.link-sep {
+  color: #a9a392;
+}
+
+.ol-text-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ol-link);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ol-text-link:hover {
+  color: #013c63;
+}
+
+.ol-text-link.danger {
+  color: var(--red-ink);
+}
+
+.stacks-strip-wrap {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.stacks-strip {
+  display: flex;
+  gap: 13px;
+  min-width: max-content;
+}
+
+.stack-card {
+  width: 146px;
+  background-color: #ffffff;
+  border: 1px solid #dcd8ca;
+  border-radius: 9px;
+  padding: 13px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  color: #2a2825;
+}
+
+.stack-card:hover {
+  border-color: #a4c3e0;
+}
+
+.stack-card.active {
+  background-color: var(--ol-stack-active-bg);
+  border-color: var(--ol-stack-active-border);
+  box-shadow: 0 1px 4px rgba(22, 109, 179, 0.14);
+}
+
+/* Fanned trio of 3 miniature book covers */
+.stack-fan {
+  position: relative;
+  width: 108px;
+  height: 76px;
+  margin-bottom: 9px;
+}
+
+.mini-book {
+  position: absolute;
+  bottom: 2px;
+  width: 44px;
+  height: 64px;
+  border-radius: 2px;
+  padding: 5px 4px;
+  color: #f9f6ee;
+  font-family: var(--font-serif);
+  font-size: 6.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.24);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mini-book-left {
+  left: 6px;
+  transform: rotate(-10deg);
+  z-index: 1;
+}
+
+.mini-book-right {
+  right: 6px;
+  transform: rotate(10deg);
+  z-index: 1;
+}
+
+.mini-book-center {
+  left: 32px;
+  bottom: 4px;
+  width: 46px;
+  height: 68px;
+  z-index: 2;
+  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.3);
+}
+
+.mini-book-cream {
+  background-color: #ede6cf;
+  color: #2b2720;
+  border-color: #bdb49c;
+}
+
+.stack-card-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.stack-card-count {
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* =========================================================
+ * 6. Warm Off-White Shelf Panel + Pointer Caret (Image 1 & 2)
+ * ========================================================= */
+.shelf-panel {
+  position: relative;
+  margin-top: 14px;
+  background-color: var(--panel-warm);
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  padding: 20px 24px 24px;
+}
+
+.shelf-caret {
+  position: absolute;
+  top: -9px;
+  left: 64px;
+  width: 16px;
+  height: 16px;
+  background-color: var(--panel-warm);
+  border-left: 1px solid var(--border-warm);
+  border-top: 1px solid var(--border-warm);
+  transform: rotate(45deg);
+  transition: left 0.15s ease;
+}
+
+.shelf-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.shelf-panel-title {
+  margin: 0 0 6px;
+  font-family: var(--font-ui);
+  font-size: 24px;
+  font-weight: 600;
+  color: #1f1e1c;
+}
+
+.jump-to-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  font-size: 13px;
+}
+
+.jump-label {
+  color: var(--ink-mid);
+}
+
+.jump-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ol-link);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.jump-link:hover {
+  color: #01395f;
+}
+
+.jump-link.active {
+  font-weight: 700;
+  color: #1f1e1c;
+  text-decoration: none;
+}
+
+.shelf-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Classic 2010s bevel inputs */
+.classic-input,
+.classic-select,
+.classic-textarea {
+  padding: 6px 9px;
+  border: 1px solid #bcb6a4;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: var(--ink-dark);
+  font-family: var(--font-body);
+  font-size: 13px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.classic-input:focus,
+.classic-select:focus,
+.classic-textarea:focus {
+  outline: none;
+  border-color: var(--ol-blue);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06), 0 0 0 2px rgba(22, 109, 179, 0.14);
+}
+
+.classic-input-wide {
+  min-width: 260px;
+}
+
+.classic-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--ink-mid);
+  cursor: pointer;
+  user-select: none;
+}
+
+.classic-view-switch {
+  display: inline-flex;
+  border: 1px solid #bab4a2;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #eeeadc;
+}
+
+.view-tab {
+  border: none;
+  background: transparent;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-family: var(--font-ui);
+  color: var(--ink-mid);
+  cursor: pointer;
+}
+
+.view-tab + .view-tab {
+  border-left: 1px solid #bab4a2;
+}
+
+.view-tab.active {
+  background-color: #ffffff;
+  color: var(--ink-dark);
+  font-weight: 700;
+}
+
+/* =========================================================
+ * 7. Horizontal Book Carousels & Vintage Book Covers (Image 1)
+ * ========================================================= */
+.carousel-section {
+  position: relative;
+}
+
+.carousel-section-divider {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #e4dfd0;
+}
+
+.carousel-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.carousel-title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 17px;
+  font-weight: 600;
+  color: #252422;
+}
+
+.see-all-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ol-link);
+  cursor: pointer;
+}
+
+.see-all-link:hover {
+  text-decoration: underline;
+}
+
+.carousel-viewport-wrap {
+  position: relative;
+}
+
+.book-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 4px 4px 10px;
+}
+
+.book-track::-webkit-scrollbar {
+  height: 8px;
+}
+
+.book-track::-webkit-scrollbar-track {
+  background: #ece8db;
+  border-radius: 4px;
+}
+
+.book-track::-webkit-scrollbar-thumb {
+  background: #c5bea9;
+  border-radius: 4px;
+}
