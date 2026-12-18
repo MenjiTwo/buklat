@@ -3,14 +3,770 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Buklat - Library Circulation System</title>
-  <link rel="stylesheet" href="css/buklat.css" />
+  <title>Buklat — Open Catalog &amp; Learning Resource Circulation</title>
+  <link rel="stylesheet" href="/css/buklat.css" />
 </head>
 <body>
-  <header>
-    <h1>Buklat</h1>
+  <!-- Classic Internet Archive-style top bar -->
+  <div class="ia-topbar">
+    <div class="page-frame ia-topbar-inner">
+      <div class="ia-brand">
+        <svg viewBox="0 0 24 22" width="18" height="17" aria-hidden="true">
+          <polygon points="12,1 22,6 2,6" fill="#E8E4D8" />
+          <rect x="3" y="7" width="18" height="1.6" fill="#E8E4D8" />
+          <rect x="4.5" y="9.5" width="2.2" height="8" fill="#E8E4D8" />
+          <rect x="9.2" y="9.5" width="2.2" height="8" fill="#E8E4D8" />
+          <rect x="13.8" y="9.5" width="2.2" height="8" fill="#E8E4D8" />
+          <rect x="18.3" y="9.5" width="2.2" height="8" fill="#E8E4D8" />
+          <rect x="2" y="18.5" width="20" height="2" fill="#E8E4D8" />
+        </svg>
+        <span>BUKLAT ARCHIVE</span>
+      </div>
+      <div class="ia-links">
+        <span id="topBarSummary">Loading catalog...</span>
+        <span class="ia-sep">|</span>
+        <button type="button" class="ia-link-btn" id="topDeskLink">Circulation Desk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tier 1: Warm parchment masthead with Open Library-style logo, search, and glossy blue button -->
+  <header class="ol-masthead">
+    <div class="page-frame ol-masthead-inner">
+      <a href="#catalog" class="ol-logo" id="brandHomeLink" aria-label="Buklat Library Home">
+        <span class="ol-logo-badge">BUKLAT</span>
+        <span class="ol-logo-word">LIBRARY</span>
+      </a>
+
+      <div class="ol-header-right">
+        <form class="ol-search" id="globalSearchForm" role="search">
+          <select id="globalSearchScope" aria-label="Search scope">
+            <option value="catalog">All</option>
+            <option value="categories">Subjects</option>
+            <option value="members">Members</option>
+            <option value="circulation">Loans</option>
+          </select>
+          <input type="text" id="globalSearchInput" placeholder="Search title, author, call no..." autocomplete="off" />
+          <button type="submit" class="ol-search-submit" aria-label="Search">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="8.5" cy="8.5" r="5.5" />
+              <line x1="12.8" y1="12.8" x2="17.5" y2="17.5" stroke-linecap="round" />
+            </svg>
+          </button>
+        </form>
+
+        <button type="button" class="ol-header-link" id="headerAddResourceBtn">+ Add Book</button>
+        <button type="button" class="btn-glossy btn-glossy-header" id="headerQuickBorrowBtn">Check Out</button>
+      </div>
+    </div>
   </header>
-  <main id="app"></main>
-  <script src="js/app.js"></script>
+
+  <!-- Tier 2: Sub-navigation bar with classic line-art icons -->
+  <nav class="ol-subnav" aria-label="Primary sections">
+    <div class="page-frame ol-subnav-inner">
+      <button type="button" class="subnav-item active" data-tab="catalog">
+        <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M2.5 4.5 C5.5 3.5, 8 3.5, 10 5 C12 3.5, 14.5 3.5, 17.5 4.5 L17.5 15.5 C14.5 14.5, 12 14.5, 10 16 C8 14.5, 5.5 14.5, 2.5 15.5 Z" />
+          <line x1="10" y1="5" x2="10" y2="16" />
+        </svg>
+        <span>Browse Catalog</span>
+      </button>
+
+      <button type="button" class="subnav-item" data-tab="categories">
+        <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="4" height="14" rx="0.5" />
+          <rect x="8" y="4.5" width="4" height="12.5" rx="0.5" />
+          <path d="M13 5.5 L16.8 4.8 L18 16.5 L14.2 17 Z" />
+        </svg>
+        <span>Categories</span>
+      </button>
+
+      <button type="button" class="subnav-item" data-tab="members">
+        <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M5 3.5 L15 3.5 L15 17 L10 13.5 L5 17 Z" />
+        </svg>
+        <span>Members</span>
+      </button>
+
+      <button type="button" class="subnav-item" data-tab="circulation">
+        <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="4.5" width="14" height="12.5" rx="1.5" />
+          <line x1="3" y1="8.5" x2="17" y2="8.5" />
+          <line x1="7" y1="2.5" x2="7" y2="6" />
+          <line x1="13" y1="2.5" x2="13" y2="6" />
+          <polyline points="7.2,12.7 9.2,14.5 13.2,10.8" />
+        </svg>
+        <span>Circulation Desk</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main White Open Library Page Sheet -->
+  <main class="page-frame main-canvas">
+    <div id="feedbackBanner" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- TAB 1: BROWSE CATALOG (Open Library Home / Stacks View) -->
+    <section id="tab-catalog" class="tab-section">
+      <h1 class="welcome-heading">Welcome to Buklat</h1>
+
+      <!-- Classic 2010s Outline-Icon Feature Cards -->
+      <div class="welcome-cards" aria-label="Quick library overview">
+        <button type="button" class="welcome-card" id="welcomeCardCatalog">
+          <svg class="welcome-icon" viewBox="0 0 72 64" width="66" height="58" fill="none" stroke="#2C2B29" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <!-- Open book above classic desktop monitor -->
+            <rect x="7" y="14" width="58" height="36" rx="3" fill="#FFFFFF" />
+            <line x1="7" y1="43" x2="65" y2="43" />
+            <path d="M27 50 L24 58 L48 58 L45 50" />
+            <line x1="19" y1="58" x2="53" y2="58" />
+            <!-- Open book sitting inside/above screen -->
+            <path d="M20 7 C26 5, 32 5, 36 8 C40 5, 46 5, 52 7 L52 29 C46 27, 40 27, 36 30 C32 27, 26 27, 20 29 Z" fill="#FAF9F4" />
+            <line x1="36" y1="8" x2="36" y2="30" />
+            <line x1="24" y1="13" x2="32" y2="14" />
+            <line x1="24" y1="18" x2="32" y2="19" />
+            <line x1="24" y1="23" x2="31" y2="24" />
+            <line x1="40" y1="14" x2="48" y2="13" />
+            <line x1="40" y1="19" x2="48" y2="18" />
+            <line x1="40" y1="24" x2="47" y2="23" />
+          </svg>
+          <div class="welcome-card-body">
+            <div class="welcome-card-title">Browse &amp; Borrow Library Resources</div>
+            <div class="welcome-card-text" id="welcomeCatalogStats">Loading catalog collection and available copies...</div>
+          </div>
+        </button>
+
+        <button type="button" class="welcome-card" id="welcomeCardCirculation">
+          <svg class="welcome-icon" viewBox="0 0 68 64" width="62" height="58" fill="none" stroke="#2C2B29" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <!-- Spiral desk calendar with checkmark -->
+            <rect x="8" y="12" width="52" height="44" rx="4" fill="#FFFFFF" />
+            <line x1="8" y1="23" x2="60" y2="23" />
+            <rect x="16" y="6" width="4" height="11" rx="2" fill="#FAF9F4" />
+            <rect x="27" y="6" width="4" height="11" rx="2" fill="#FAF9F4" />
+            <rect x="38" y="6" width="4" height="11" rx="2" fill="#FAF9F4" />
+            <rect x="49" y="6" width="4" height="11" rx="2" fill="#FAF9F4" />
+            <polyline points="23,39 31,47 46,31" stroke-width="2.6" />
+          </svg>
+          <div class="welcome-card-body">
+            <div class="welcome-card-title">Track Borrowing &amp; Due Dates</div>
+            <div class="welcome-card-text" id="welcomeCirculationStats">Loading active circulation and overdue summary...</div>
+          </div>
+        </button>
+
+        <button type="button" class="welcome-card" id="welcomeCardMembers">
+          <svg class="welcome-icon" viewBox="0 0 68 64" width="62" height="58" fill="none" stroke="#2C2B29" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <!-- Library borrower card -->
+            <rect x="6" y="13" width="56" height="39" rx="3.5" fill="#FFFFFF" />
+            <line x1="6" y1="23" x2="62" y2="23" />
+            <circle cx="21" cy="34" r="5" />
+            <path d="M13 46 C14 41, 28 41, 29 46" />
+            <line x1="35" y1="32" x2="54" y2="32" />
+            <line x1="35" y1="38" x2="50" y2="38" />
+            <line x1="35" y1="44" x2="46" y2="44" />
+          </svg>
+          <div class="welcome-card-body">
+            <div class="welcome-card-title">Manage Library Members</div>
+            <div class="welcome-card-text" id="welcomeMemberStats">Loading registered borrowers and limits...</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- "Browse the stacks" with fanned 3-book category cards -->
+      <div class="stacks-header">
+        <h2 class="stacks-heading">Browse the stacks</h2>
+        <div class="stacks-links">
+          <button type="button" class="ol-text-link" id="btnAddResource">+ Add Resource</button>
+          <span class="link-sep">&middot;</span>
+          <button type="button" class="ol-text-link" id="btnManageCatsShortcut">Manage Categories</button>
+        </div>
+      </div>
+
+      <div class="stacks-strip-wrap">
+        <div class="stacks-strip" id="subjectStacksStrip" role="tablist" aria-label="Browse categories"></div>
+      </div>
+
+      <!-- Featured / Active Stack Warm Panel with top pointer triangle -->
+      <div class="shelf-panel" id="activeShelfPanel">
+        <div class="shelf-caret" id="shelfCaret" aria-hidden="true"></div>
+
+        <div class="shelf-panel-head">
+          <div>
+            <h2 class="shelf-panel-title" id="activeStackTitle">Featured</h2>
+            <div class="jump-to-row">
+              <span class="jump-label">Jump to</span>
+              <button type="button" class="jump-link active" data-quick-filter="all">All items</button>
+              <button type="button" class="jump-link" data-quick-filter="available">Available now</button>
+              <button type="button" class="jump-link" data-quick-filter="Book">Books</button>
+              <button type="button" class="jump-link" data-quick-filter="Textbook">Textbooks</button>
+              <button type="button" class="jump-link" data-quick-filter="Equipment">Lab Kits &amp; Media</button>
+            </div>
+          </div>
+
+          <div class="shelf-controls">
+            <input type="text" id="catalogSearch" class="classic-input" placeholder="Filter this stack..." />
+            <select id="catalogTypeFilter" class="classic-select" aria-label="Filter by resource type">
+              <option value="All">All Types</option>
+              <option value="Book">Book</option>
+              <option value="Textbook">Textbook</option>
+              <option value="Journal">Journal</option>
+              <option value="Thesis">Thesis</option>
+              <option value="Equipment">Equipment</option>
+              <option value="Digital Media">Digital Media</option>
+            </select>
+            <label class="classic-checkbox">
+              <input type="checkbox" id="catalogAvailableOnly" />
+              <span>Available only</span>
+            </label>
+            <div class="classic-view-switch" role="group" aria-label="Display mode">
+              <button type="button" class="view-tab active" id="btnViewShelf">Shelf</button>
+              <button type="button" class="view-tab" id="btnViewTable">Table</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHELF CAROUSEL VIEW (Image 1 style!) -->
+        <div id="catalogShelfView">
+          <!-- Shelf 1: Main / Available Books -->
+          <div class="carousel-section">
+            <div class="carousel-header">
+              <h3 class="carousel-title" id="primaryShelfLabel">Available to Borrow</h3>
+              <button type="button" class="see-all-link" id="seeAllPrimaryBtn">See table (<span id="catalogCountLabel">0</span>) &rsaquo;</button>
+            </div>
+            <div class="carousel-viewport-wrap">
+              <button type="button" class="carousel-arrow carousel-prev" data-carousel="primaryBookTrack" data-dir="-1" aria-label="Scroll left">&lsaquo;</button>
+              <div class="book-track" id="primaryBookTrack"></div>
+              <button type="button" class="carousel-arrow carousel-next" data-carousel="primaryBookTrack" data-dir="1" aria-label="Scroll right">&rsaquo;</button>
+            </div>
+          </div>
+
+          <!-- Shelf 2: Recently Cataloged / Full Stack -->
+          <div class="carousel-section carousel-section-divider" id="secondaryShelfSection">
+            <div class="carousel-header">
+              <h3 class="carousel-title">What's new in the catalog</h3>
+              <button type="button" class="see-all-link" id="addResourceShelfLink">+ Catalog new item &rsaquo;</button>
+            </div>
+            <div class="carousel-viewport-wrap">
+              <button type="button" class="carousel-arrow carousel-prev" data-carousel="recentBookTrack" data-dir="-1" aria-label="Scroll left">&lsaquo;</button>
+              <div class="book-track" id="recentBookTrack"></div>
+              <button type="button" class="carousel-arrow carousel-next" data-carousel="recentBookTrack" data-dir="1" aria-label="Scroll right">&rsaquo;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABLE VIEW (Full Catalog CRUD Table) -->
+        <div id="catalogTableView" class="hidden">
+          <div class="classic-table-wrap">
+            <table class="classic-table">
+              <thead>
+                <tr>
+                  <th>Call Number</th>
+                  <th>Title &amp; Author</th>
+                  <th>Subject</th>
+                  <th>Type</th>
+                  <th>Shelf Location</th>
+                  <th>Copies</th>
+                  <th class="col-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="catalogTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CATEGORIES (ResourceCategory CRUD) -->
+    <section id="tab-categories" class="tab-section hidden">
+      <div class="page-head-row">
+        <div>
+          <h1 class="welcome-heading">Resource Categories</h1>
+          <p class="page-subtitle">Define library subjects and set default loan periods for each collection.</p>
+        </div>
+        <button type="button" class="btn-glossy" id="btnAddCategory">+ Add Category</button>
+      </div>
+
+      <div class="warm-panel">
+        <div class="panel-toolbar">
+          <input type="text" id="categorySearch" class="classic-input classic-input-wide" placeholder="Search by subject code, name, or description..." />
+          <span class="classic-count" id="categoryCountLabel">0 categories</span>
+        </div>
+
+        <div class="classic-table-wrap">
+          <table class="classic-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Category Name</th>
+                <th>Description</th>
+                <th>Default Loan</th>
+                <th>Titles</th>
+                <th>Copies (Avail / Total)</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="categoriesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LIBRARY MEMBERS (LibraryMember CRUD) -->
+    <section id="tab-members" class="tab-section hidden">
+      <div class="page-head-row">
+        <div>
+          <h1 class="welcome-heading">Library Members</h1>
+          <p class="page-subtitle">Register borrowers, manage account statuses, and monitor active borrowing limits.</p>
+        </div>
+        <button type="button" class="btn-glossy" id="btnAddMember">+ Register Member</button>
+      </div>
+
+      <div class="warm-panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-group">
+            <input type="text" id="memberSearch" class="classic-input classic-input-wide" placeholder="Search member code, name, email, or department..." />
+            <select id="memberTypeFilter" class="classic-select" aria-label="Filter by member type">
+              <option value="All">All Types</option>
+              <option value="Student">Student</option>
+              <option value="Faculty">Faculty</option>
+              <option value="Researcher">Researcher</option>
+              <option value="Staff">Staff</option>
+            </select>
+            <select id="memberStatusFilter" class="classic-select" aria-label="Filter by status">
+              <option value="All">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Suspended">Suspended</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+          <span class="classic-count" id="memberCountLabel">0 members</span>
+        </div>
+
+        <div class="classic-table-wrap">
+          <table class="classic-table">
+            <thead>
+              <tr>
+                <th>Member Code</th>
+                <th>Full Name &amp; Contact</th>
+                <th>Department</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Active Loans</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="membersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CIRCULATION DESK (CirculationLog CRUD) -->
+    <section id="tab-circulation" class="tab-section hidden">
+      <div class="page-head-row">
+        <div>
+          <h1 class="welcome-heading">Circulation Desk</h1>
+          <p class="page-subtitle">Check out available resources, process returns, and monitor overdue items with live shelf updates.</p>
+        </div>
+      </div>
+
+      <!-- Check-Out Slip Panel -->
+      <div class="warm-panel checkout-panel">
+        <h2 class="panel-subheading">Check Out a Resource</h2>
+        <div id="deskBorrowError" class="inline-error hidden" role="alert"></div>
+        <form id="deskBorrowForm" class="checkout-grid">
+          <div class="field-group checkout-member">
+            <label for="deskMemberSelect">Active Member</label>
+            <select id="deskMemberSelect" class="classic-select" required></select>
+          </div>
+          <div class="field-group checkout-resource">
+            <label for="deskResourceSelect">Available Resource</label>
+            <select id="deskResourceSelect" class="classic-select" required></select>
+          </div>
+          <div class="field-group checkout-due">
+            <label for="deskDueDate">Due Date</label>
+            <input type="date" id="deskDueDate" class="classic-input" required />
+          </div>
+          <div class="field-group checkout-notes">
+            <label for="deskNotes">Desk Notes (Optional)</label>
+            <input type="text" id="deskNotes" class="classic-input" maxlength="300" placeholder="e.g., Checked accessories" />
+          </div>
+          <div class="field-group field-submit">
+            <button type="submit" class="btn-glossy">Check Out</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Circulation Ledger Panel -->
+      <div class="warm-panel">
+        <div class="panel-toolbar">
+          <div class="toolbar-group">
+            <div class="classic-filter-links" id="circulationStatusTabs" role="group" aria-label="Filter circulation records">
+              <button type="button" class="filter-link active" data-status="All">All</button>
+              <button type="button" class="filter-link" data-status="Active">Active Loans</button>
+              <button type="button" class="filter-link" data-status="Overdue">Overdue</button>
+              <button type="button" class="filter-link" data-status="Returned">Returned</button>
+              <button type="button" class="filter-link" data-status="Lost">Lost</button>
+            </div>
+            <input type="text" id="circulationSearch" class="classic-input classic-input-wide" placeholder="Search ref #, title, or borrower..." />
+          </div>
+          <span class="classic-count" id="circulationCountLabel">0 records</span>
+        </div>
+
+        <div class="classic-table-wrap">
+          <table class="classic-table">
+            <thead>
+              <tr>
+                <th>Ref #</th>
+                <th>Resource Item</th>
+                <th>Borrower</th>
+                <th>Borrowed</th>
+                <th>Due Date</th>
+                <th>Returned</th>
+                <th>Status</th>
+                <th>Condition / Notes</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="circulationTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ol-footer">
+    <div class="page-frame ol-footer-inner">
+      <span><strong>Buklat</strong> &mdash; Library &amp; Learning Resource Circulation System</span>
+      <span>Built with C#, ASP.NET Core 8.0, Entity Framework Core &amp; SQLite</span>
+    </div>
+  </footer>
+
+  <!-- MODAL: Book Details & Quick Actions (Opens when clicking a book cover on the shelf) -->
+  <div id="bookDetailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="bookDetailTitle">
+    <div class="modal-box modal-wide">
+      <div class="modal-header">
+        <h2 id="bookDetailTitle">Catalog Record</h2>
+        <button type="button" class="modal-close" data-close-modal="bookDetailModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="bookDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Category Add/Edit -->
+  <div id="categoryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="categoryModalTitle">Add Resource Category</h2>
+        <button type="button" class="modal-close" data-close-modal="categoryModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="categoryForm" class="modal-body">
+        <input type="hidden" id="catId" />
+        <div id="categoryFormError" class="inline-error hidden" role="alert"></div>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="catCode">Category Code *</label>
+            <input type="text" id="catCode" class="classic-input" required minlength="2" maxlength="16" placeholder="e.g., CS, LIT, HIST" />
+          </div>
+          <div class="field-group">
+            <label for="catLoanDays">Default Loan Days *</label>
+            <input type="number" id="catLoanDays" class="classic-input" required min="1" max="90" value="7" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="catName">Category Name *</label>
+          <input type="text" id="catName" class="classic-input" required minlength="2" maxlength="100" placeholder="e.g., Computer Science &amp; IT" />
+        </div>
+        <div class="field-group">
+          <label for="catDescription">Description</label>
+          <textarea id="catDescription" class="classic-textarea" rows="3" maxlength="300" placeholder="Scope of books or learning resources under this category"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-classic" data-close-modal="categoryModal">Cancel</button>
+          <button type="submit" class="btn-glossy" id="catSubmitBtn">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Resource Add/Edit -->
+  <div id="resourceModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resourceModalTitle">
+    <div class="modal-box modal-wide">
+      <div class="modal-header">
+        <h2 id="resourceModalTitle">Add Catalog Resource</h2>
+        <button type="button" class="modal-close" data-close-modal="resourceModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="resourceForm" class="modal-body">
+        <input type="hidden" id="resId" />
+        <div id="resourceFormError" class="inline-error hidden" role="alert"></div>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="resCallNumber">Call Number *</label>
+            <input type="text" id="resCallNumber" class="classic-input" required minlength="2" maxlength="32" placeholder="e.g., QA76.73 .C15 2024" />
+          </div>
+          <div class="field-group">
+            <label for="resCategoryId">Category *</label>
+            <select id="resCategoryId" class="classic-select" required></select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="resTitle">Title *</label>
+          <input type="text" id="resTitle" class="classic-input" required minlength="2" maxlength="180" placeholder="Full title of the book or learning resource" />
+        </div>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="resAuthor">Author / Creator *</label>
+            <input type="text" id="resAuthor" class="classic-input" required minlength="2" maxlength="140" placeholder="Author, editor, or lab office" />
+          </div>
+          <div class="field-group">
+            <label for="resIsbn">ISBN / Asset Code</label>
+            <input type="text" id="resIsbn" class="classic-input" maxlength="40" placeholder="e.g., 978-1-83763-587-0" />
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="field-group">
+            <label for="resType">Resource Type *</label>
+            <select id="resType" class="classic-select" required>
+              <option value="Book">Book</option>
+              <option value="Textbook">Textbook</option>
+              <option value="Journal">Journal</option>
+              <option value="Thesis">Thesis</option>
+              <option value="Equipment">Equipment</option>
+              <option value="Digital Media">Digital Media</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="resYear">Publication Year</label>
+            <input type="number" id="resYear" class="classic-input" min="1450" max="2100" placeholder="2025" />
+          </div>
+          <div class="field-group">
+            <label for="resTotalCopies">Total Copies *</label>
+            <input type="number" id="resTotalCopies" class="classic-input" required min="1" max="500" value="1" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="resShelf">Shelf Location *</label>
+            <input type="text" id="resShelf" class="classic-input" required maxlength="60" placeholder="e.g., Main Stacks - A1" />
+          </div>
+          <div class="field-group">
+            <label for="resCoverColor">Jacket Color</label>
+            <select id="resCoverColor" class="classic-select">
+              <option value="#24476B">Oxford Navy</option>
+              <option value="#7A2E2A">Vintage Rust / Burgundy</option>
+              <option value="#3B5949">Library Forest</option>
+              <option value="#6E4E2E">Parchment Brown</option>
+              <option value="#5C3D52">Plum Folio</option>
+              <option value="#2E5A6B">Slate Blue</option>
+              <option value="#3D4F6E">Classic Indigo</option>
+              <option value="#4F5A45">Olive Archive</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="resSummary">Summary / Notes</label>
+          <textarea id="resSummary" class="classic-textarea" rows="3" maxlength="500" placeholder="Short description or included kit components"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-classic" data-close-modal="resourceModal">Cancel</button>
+          <button type="submit" class="btn-glossy" id="resSubmitBtn">Save Resource</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Member Add/Edit -->
+  <div id="memberModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="memberModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="memberModalTitle">Register Library Member</h2>
+        <button type="button" class="modal-close" data-close-modal="memberModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="memberForm" class="modal-body">
+        <input type="hidden" id="memId" />
+        <div id="memberFormError" class="inline-error hidden" role="alert"></div>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="memCode">Member Code *</label>
+            <input type="text" id="memCode" class="classic-input" required minlength="3" maxlength="24" placeholder="e.g., MEM-2026-007" />
+          </div>
+          <div class="field-group">
+            <label for="memType">Member Type *</label>
+            <select id="memType" class="classic-select" required>
+              <option value="Student">Student</option>
+              <option value="Faculty">Faculty</option>
+              <option value="Researcher">Researcher</option>
+              <option value="Staff">Staff</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="memFullName">Full Name *</label>
+          <input type="text" id="memFullName" class="classic-input" required minlength="2" maxlength="120" placeholder="e.g., Juan Dela Cruz" />
+        </div>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="memEmail">Email Address *</label>
+            <input type="email" id="memEmail" class="classic-input" required maxlength="150" placeholder="name@buklat.edu.ph" />
+          </div>
+          <div class="field-group">
+            <label for="memPhone">Phone Number</label>
+            <input type="text" id="memPhone" class="classic-input" maxlength="30" placeholder="0917-000-0000" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="memDepartment">Department / Program *</label>
+          <input type="text" id="memDepartment" class="classic-input" required maxlength="100" placeholder="e.g., BS Computer Science" />
+        </div>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="memStatus">Account Status *</label>
+            <select id="memStatus" class="classic-select" required>
+              <option value="Active">Active</option>
+              <option value="Suspended">Suspended</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="memMaxLimit">Max Borrow Limit *</label>
+            <input type="number" id="memMaxLimit" class="classic-input" required min="1" max="20" value="5" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-classic" data-close-modal="memberModal">Cancel</button>
+          <button type="submit" class="btn-glossy" id="memSubmitBtn">Save Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Quick Borrow -->
+  <div id="quickBorrowModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="quickBorrowTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="quickBorrowTitle">Borrow Resource</h2>
+        <button type="button" class="modal-close" data-close-modal="quickBorrowModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="quickBorrowForm" class="modal-body">
+        <div id="quickBorrowError" class="inline-error hidden" role="alert"></div>
+        <div class="field-group">
+          <label for="qbResourceSelect">Resource Item *</label>
+          <select id="qbResourceSelect" class="classic-select" required></select>
+        </div>
+        <div class="field-group">
+          <label for="qbMemberSelect">Library Member *</label>
+          <select id="qbMemberSelect" class="classic-select" required></select>
+        </div>
+        <div class="field-group">
+          <label for="qbDueDate">Due Date *</label>
+          <input type="date" id="qbDueDate" class="classic-input" required />
+        </div>
+        <div class="field-group">
+          <label for="qbNotes">Circulation Notes</label>
+          <input type="text" id="qbNotes" class="classic-input" maxlength="300" placeholder="Optional desk note" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-classic" data-close-modal="quickBorrowModal">Cancel</button>
+          <button type="submit" class="btn-glossy">Confirm Check-Out</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Process Return -->
+  <div id="returnModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="returnModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="returnModalTitle">Process Return</h2>
+        <button type="button" class="modal-close" data-close-modal="returnModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="returnForm" class="modal-body">
+        <input type="hidden" id="retLogId" />
+        <div id="returnFormError" class="inline-error hidden" role="alert"></div>
+        <p id="returnSummaryText" class="modal-info-text"></p>
+        <div class="field-group">
+          <label for="retCondition">Condition on Return *</label>
+          <select id="retCondition" class="classic-select" required>
+            <option value="Good">Good (Restores shelf copy)</option>
+            <option value="Fair">Fair (Minor wear, restores shelf copy)</option>
+            <option value="Damaged">Damaged (Restores shelf copy, log note)</option>
+            <option value="Lost">Lost (Marks item lost, does not restore copy)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="retNotes">Return Notes</label>
+          <textarea id="retNotes" class="classic-textarea" rows="2" maxlength="300" placeholder="Optional inspection note"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-classic" data-close-modal="returnModal">Cancel</button>
+          <button type="submit" class="btn-glossy">Confirm Return</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Edit Circulation Log -->
+  <div id="editLogModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editLogTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="editLogTitle">Edit Circulation Record</h2>
+        <button type="button" class="modal-close" data-close-modal="editLogModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="editLogForm" class="modal-body">
+        <input type="hidden" id="editLogId" />
+        <div id="editLogError" class="inline-error hidden" role="alert"></div>
+        <p id="editLogSummary" class="modal-info-text"></p>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="editLogDueDate">Due Date *</label>
+            <input type="date" id="editLogDueDate" class="classic-input" required />
+          </div>
+          <div class="field-group">
+            <label for="editLogStatus">Status *</label>
+            <select id="editLogStatus" class="classic-select" required>
+              <option value="Borrowed">Borrowed</option>
+              <option value="Returned">Returned</option>
+              <option value="Lost">Lost</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="editLogCondition">Return Condition</label>
+          <select id="editLogCondition" class="classic-select">
+            <option value="">None / Not Returned</option>
+            <option value="Good">Good</option>
+            <option value="Fair">Fair</option>
+            <option value="Damaged">Damaged</option>
+            <option value="Lost">Lost</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="editLogNotes">Notes</label>
+          <textarea id="editLogNotes" class="classic-textarea" rows="3" maxlength="300"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-classic" data-close-modal="editLogModal">Cancel</button>
+          <button type="submit" class="btn-glossy">Update Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirm Delete -->
+  <div id="deleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-box modal-sm">
+      <div class="modal-header">
+        <h2 id="deleteModalTitle">Confirm Deletion</h2>
+        <button type="button" class="modal-close" data-close-modal="deleteModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="deleteFormError" class="inline-error hidden" role="alert"></div>
+        <p id="deleteMessage" class="modal-info-text"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn-classic" data-close-modal="deleteModal">Cancel</button>
+          <button type="button" class="btn-danger-classic" id="confirmDeleteBtn">Delete Record</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
 </body>
 </html>
