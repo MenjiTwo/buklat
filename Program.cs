@@ -5,6 +5,12 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var port = Environment.GetEnvironmentVariable("PORT");
+if (!string.IsNullOrWhiteSpace(port))
+{
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+}
+
 builder.Services.AddControllers()
     .ConfigureApiBehaviorOptions(options =>
     {
@@ -22,7 +28,11 @@ builder.Services.AddControllers()
         };
     });
 
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? "Data Source=buklat.db";
+var isContainer = !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("VERCEL"))
+                  || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("BUKLAT_CONTAINER"));
+var connectionString = isContainer
+    ? "Data Source=/tmp/buklat.db;Foreign Keys=True"
+    : (builder.Configuration.GetConnectionString("DefaultConnection") ?? "Data Source=buklat.db;Foreign Keys=True");
 builder.Services.AddDbContext<BuklatDbContext>(options => options.UseSqlite(connectionString));
 builder.Services.AddSingleton<RealtimeEventBus>();
 
